@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMOH STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#090011;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* الخلفية */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top right,#7b2cff33,transparent 30%),
+    radial-gradient(circle at bottom left,#6d00ff33,transparent 30%),
+    linear-gradient(180deg,#06000f,#12001d);
+    z-index:-2;
+}
+
+/* انميشن البداية */
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:#05000b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:99999;
+    animation:hideLoader 1s forwards;
+    animation-delay:2.5s;
+}
+
+.loader h1{
+    font-size:90px;
+    color:#a855ff;
+    text-shadow:0 0 25px #8d35ff;
+    animation:pulse 1.5s infinite;
+}
+
+.loader p{
+    color:#ccc;
+    margin-top:10px;
+    letter-spacing:4px;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+@keyframes hideLoader{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* النافبار */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    z-index:999;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#090014bb;
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #8d35ff33;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:2px solid #8d35ff;
+    box-shadow:0 0 20px #8d35ff;
+}
+
+.logo h1{
+    font-size:28px;
+    font-weight:900;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:700;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#b05cff;
+    text-shadow:0 0 10px #8d35ff;
+}
+
+/* الرئيسية */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:150px 20px 60px;
+}
+
+.hero-content{
+    max-width:900px;
+    animation:fadeUp 1.2s ease;
+}
+
+.hero-logo{
+    width:220px;
+    margin-bottom:30px;
+    filter:drop-shadow(0 0 25px #8d35ff);
+}
+
+.hero h2{
+    font-size:90px;
+    font-weight:900;
+    background:linear-gradient(90deg,#fff,#8d35ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    font-size:22px;
+    color:#ddd;
+    margin-top:20px;
+    line-height:2;
+}
+
+.hero-buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:15px;
+    background:linear-gradient(45deg,#6d00ff,#a855ff);
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:700;
+    transition:.4s;
+    box-shadow:0 0 25px #7b2cff55;
+}
+
+.btn:hover{
+    transform:translateY(-6px) scale(1.05);
+    box-shadow:0 0 35px #a855ff;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* الاقسام */
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:48px;
+    margin-bottom:60px;
+    position:relative;
+}
+
+.section-title::after{
+    content:"";
+    width:120px;
+    height:4px;
+    background:#8d35ff;
+    position:absolute;
+    bottom:-15px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:10px;
+    box-shadow:0 0 20px #8d35ff;
+}
+
+/* المنتجات */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:linear-gradient(180deg,#140022,#0b0015);
+    border:1px solid #8d35ff33;
+    border-radius:25px;
+    overflow:hidden;
+    transition:.4s;
+    position:relative;
+    box-shadow:0 0 25px #6d00ff22;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+    border-color:#b05cff;
+    box-shadow:0 0 40px #8d35ff77;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(45deg,transparent,#8d35ff22,transparent);
+    transform:translateX(-100%);
+    transition:.7s;
+}
+
+.card:hover::before{
+    transform:translateX(100%);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card h3{
+    font-size:28px;
+    color:#c084ff;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#ddd;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.download-btn{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:12px;
+    background:#8d35ff;
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.download-btn:hover{
+    background:#b05cff;
+    box-shadow:0 0 20px #a855ff;
+}
+
+/* الديسكورد */
+
+.discord-box{
+    background:linear-gradient(180deg,#170028,#0d0017);
+    padding:50px;
+    border-radius:25px;
+    border:1px solid #8d35ff55;
+    text-align:center;
+    box-shadow:0 0 35px #8d35ff33;
+}
+
+.discord-box h3{
+    font-size:40px;
+    color:#c084ff;
+    margin-bottom:20px;
+}
+
+.discord-box p{
+    color:#ddd;
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+/* الفوتر */
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#999;
+    border-top:1px solid #8d35ff33;
+    margin-top:60px;
+}
+
+/* الجوال */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h2{
+        font-size:55px;
+    }
+
+    .hero-logo{
+        width:170px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- شاشة التحميل -->
+
+<div class="loader">
+    <h1>IMOH</h1>
+    <p>LOADING STORE...</p>
+</div>
+
+<!-- النافبار -->
+
+<nav>
+
+<div class="logo">
+<img src="mylogo.png">
+<h1>IMOH STORE</h1>
+</div>
+
+<ul>
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#products">المنتجات</a></li>
+<li><a href="#scripts">السكربتات</a></li>
+<li><a href="#files">الملفات</a></li>
+<li><a href="#cars">السيارات</a></li>
+<li><a href="#maps">المابات</a></li>
+<li><a href="#discord">الديسكورد</a></li>
+</ul>
+
+</nav>
+
+<!-- الرئيسية -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<img src="mylogo.png" class="hero-logo">
+
+<h2>IMOH STORE</h2>
+
+<p>
+متجر احترافي لسكربتات فايف ام والملابس والسيارات والمابات والخوادم وانشاء مواقع تعريفية لصناع المحتوى  
+</p>
+
+<div class="hero-buttons">
+<a href="#products" class="btn">استعراض المنتجات</a>
+<a href="#discord" class="btn">دخول الديسكورد</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- المنتجات -->
+
+<section id="products">
+
+<h2 class="section-title">المنتجات</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="stremr.png">
+
+<div class="card-content">
+
+<h3>موقع تعريفي للستريمر</h3>
+
+<p>
+تصميم موقع احترافي لصناع المحتوى والستريمر مع انميشن وتأثيرات احترافية.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="fivem.png">
+
+<div class="card-content">
+
+<h3>متجر فايف ام</h3>
+
+<p>
+   سكربتات فايف ام والملابس والسيارات والمابات والخوادم
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- السكربتات -->
+
+<section id="scripts">
+
+<h2 class="section-title">سكربتات فايف ام</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="image2.png">
+
+<div class="card-content">
+
+<h3>لابتوب اكادمية الشرطة بشكل حصري</h3>
+
+<p>
+  الاعدادات كلها من الكونفق يمديك تغيرها من مسوؤل الاكادمية وغيرها
+</p>
+
+<a href="https://cdn.discordapp.com/attachments/1376933272554180618/1505621094336565318/qb-policeacademy.zip?ex=6a0ded69&is=6a0c9be9&hm=e12c2c8e32c3defadca244d5ffa35b4827e2c5d46e59ab92ba84490f3400b919&" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="1111.png">
+
+<div class="card-content">
+
+<h3>ambulance job</h3>
+
+<p>
+  سكربت اسعاف
+</p>
+
+<a href="https://cdn.discordapp.com/attachments/1399728456375336960/1504972125923184690/brutal_ambulancejob.rar?ex=6a0e3403&is=6a0ce283&hm=746e7cec885bef593c0985cc854ccfdcfc6a31b4e95a9294b3685d5082cf1550&" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="banner.webp">
+
+<div class="card-content">
+
+<h3>سكربت جوال LB Phone</h3>
+
+<p>
+  جوال فقط ركبو في ملفاتك
+</p>
+
+<a href="https://gofile.io/d/z1lSRL" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+<div class="card">
+
+<img src="radio.png">
+
+<div class="card-content">
+
+<h3>radio سكربت</h3>
+
+<p>
+  سكربت radio
+</p>
+
+<a href="https://github.com/stgscripts/stg-basicradio" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="hud.png">
+
+<div class="card-content">
+
+<h3>hud سكربت</h3>
+
+<p>
+  سكربت hud
+</p>
+
+<a href="https://gofile.io/d/HbvcGF" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+
+</section>
+
+<!-- الملفات -->
+
+<section id="files">
+
+<h2 class="section-title">ملفات فايف ام</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="mqdefault_6s.webp">
+
+<div class="card-content">
+
+<h3>ملفات Rc2v2</h3>
+
+<p>
+  افضل ملفات فايف ام CFW RP | قراند الحياه الواقعيه
+</p>
+
+<a href="https://gofile.io/d/HpB8gU" class="download-btn">رابط التحميل</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- الملابس -->
+
+<section>
+
+<h2 class="section-title">ملابس فايف ام</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="MT.png">
+
+<div class="card-content">
+
+<h3>ملابس MT</h3>
+
+<p>
+  ملابس MT كاملة 
+  Marines 👮
+Soc 👮
+MTF 👮
+SWAT 👮
+Lspd 👮
+CIA 👮
+Sheriff 👮
+SSF  👮
+DDO  👮
+
+Gangs
+Families 🔥
+Son Of Anarchy 🔥
+Scrap 🔥
+ElMundo 🔥
+Queitless 🔥
+Vagos 🔥
+MS13 🔥
+14 Nortenos 🔥
+Darkness 🔥
+Last Call 🔥
+Trickster 🔥
+26 Yard 🔥
+Crips 🔥
+11 Street 🔥
+Old School 🔥
+AL-Tufahi 🔥
+Yakuza 🔥
+red reapers 🔥
+</p>
+
+<a href="https://gofile.io/d/g8radQ" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- السيارات -->
+
+<section id="cars">
+
+<h2 class="section-title">سيارات فايف ام</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="909.png">
+
+<div class="card-content">
+
+<h3>بي ام M5</h3>
+
+<p>
+  سيارة M5 بي ام
+</p>
+
+<a href="https://cdn.discordapp.com/attachments/1502848157745414154/1502848158500393121/D7Carbon.zip?ex=6a0e62ea&is=6a0d116a&hm=4f62e0ce0a4158dc639ab079544c494d3e1b5b12abdcefb2b0b0261ac486fa71&" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="fSAFAF.png">
+
+<div class="card-content">
+
+<h3>سيارات عسكريه</h3>
+
+<p>
+  بكج سيارات عسكرية
+</p>
+
+<a href="https://gofile.io/d/Q2CUlK" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- الخوادم -->
+
+<section>
+
+<h2 class="section-title">خوادم فايف ام</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="قريبا.png">
+
+<div class="card-content">
+
+<h3>خادم اقتصادي</h3>
+
+<p>
+  قريبا
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+
+
+<div class="card-content">
+
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- الون سينك -->
+
+<section>
+
+<h2 class="section-title">الون سينك</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="one sinek.png">
+
+<div class="card-content">
+
+<h3>OneSync</h3>
+
+<p>
+رفع عدد اللاعبين وتحسين الأداء للسيرفر.
+</p>
+
+</div>
+
+
+</section>
+
+<!-- المابات -->
+
+<section id="maps">
+
+<h2 class="section-title">مابات فايف ام</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="gggg.png">
+
+<div class="card-content">
+
+<h3> مركز سيرفر البنفسجي حصري وجديد</h3>
+
+<p>
+   مركز سيرفر البنفسجي حصري وجديد
+</p>
+
+<a href="https://gofile.io/d/IMw9pB" class="download-btn">تحميل</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+
+
+<div class="card-content">
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- الديسكورد -->
+
+<section id="discord">
+
+<h2 class="section-title">الديسكورد</h2>
+
+<div class="discord-box">
+
+<h3>انضم إلى سيرفر الديسكورد</h3>
+
+<p>
+تواصل معنا واحصل على أحدث السكربتات والملفات والتحديثات
+</p>
+
+<a href="https://discord.gg/RfAD9p9dz" class="btn">
+دخول الديسكورد
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 IMOH STORE - جميع الحقوق محفوظة
+</footer>
+
+</body>
+</html>
